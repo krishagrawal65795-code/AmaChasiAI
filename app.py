@@ -15,7 +15,7 @@ from backend.services.adaption_ai import run_adaption_inference
 
 load_dotenv()
 
-app = FastAPI(title="KrishiAdapt Odisha Pro API", version="2.0.0")
+app = FastAPI(title="AmaChasi AI", version="2.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 BENCHMARK = [
