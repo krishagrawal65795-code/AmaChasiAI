@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiAdapt Odisha Pro | Powered by Adaption Labs</title>
+  <style>
+    :root { --bg:#0b1215; --card:#131f24; --border:#233740; --accent:#10b981; --danger:#ef4444; --text:#f1f5f9; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',sans-serif; }
+    body { background:var(--bg); color:var(--text); }
+    header { background:linear-gradient(90deg,#064e3b,#0f172a); padding:14px 24px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .badge { background:rgba(16,185,129,0.15); color:var(--accent); border:1px solid var(--accent); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+    .grid { display:grid; grid-template-columns:420px 1fr; gap:20px; padding:20px; max-width:1440px; margin:0 auto; }
+    @media(max-width:950px){ .grid{ grid-template-columns:1fr; } }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:14px; }
+    .title { font-size:14px; font-weight:700; text-transform:uppercase; color:var(--accent); display:flex; justify-content:space-between; align-items:center; }
+    label { font-size:12px; color:var(--muted); display:block; margin-bottom:5px; font-weight:600; }
+    select, textarea, input { width:100%; background:#0d171b; border:1px solid var(--border); color:#fff; padding:9px; border-radius:8px; font-size:13px; }
+    textarea { min-height:70px; resize:vertical; }
+    .presets { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { background:#1b2c33; border:1px solid var(--border); color:#cbd5e1; padding:5px 9px; border-radius:6px; font-size:11px; cursor:pointer; }
+    .chip:hover { border-color:var(--accent); color:#fff; }
+    .row { display:flex; gap:8px; }
+    button { border:none; border-radius:8px; padding:10px 14px; font-weight:700; cursor:pointer; font-size:13px; }
+    .btn-main { background:var(--accent); color:#042f2e; flex:1; }
+    .btn-mic { background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; }
+    .odia-box { background:#064e3b; border-left:4px solid var(--accent); padding:12px; border-radius:8px; font-size:15px; line-height:1.55; }
+    .subcard { background:#0d171b; border:1px solid var(--border); border-radius:10px; padding:13px; }
+    .subcard h4 { font-size:11px; color:var(--muted); text-transform:uppercase; margin-bottom:8px; }
+    .kv { display:flex; justify-content:space-between; font-size:12.5px; padding:4px 0; border-bottom:1px dashed #1e2d35; }
+    .kv:last-child { border-bottom:none; }
+    .toggle { display:flex; gap:8px; background:#0d171b; padding:5px; border-radius:9px; border:1px solid var(--border); }
+    .tbtn { flex:1; background:transparent; color:var(--muted); padding:8px; border-radius:6px; }
+    .tbtn.active { background:var(--accent); color:#042f2e; }
+    .tbtn.danger { background:var(--danger); color:#fff; }
+    pre { background:#080f12; border:1px solid var(--border); padding:12px; border-radius:8px; font-size:12px; color:#34d399; overflow-x:auto; line-height:1.45; }
+    .danger-box { background:rgba(239,68,68,0.12); border:1px solid var(--danger); padding:12px; border-radius:8px; font-size:13px; line-height:1.5; }
+    .danger-box ul { margin-left:18px; margin-top:6px; color:#fca5a5; }
+    .bar-track { background:#1e293b; height:8px; border-radius:6px; overflow:hidden; margin:4px 0 9px; }
+    .bar-fill { background:var(--accent); height:100%; }
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+    th, td { text-align:left; padding:7px; border-bottom:1px solid #1e2d35; }
+    th { color:var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <h2>🌾 KrishiAdapt Odisha Pro</h2>
+    <span class="badge">Powered by Adaption Labs</span>
+  </div>
+  <div style="font-size:12px;color:#94a3b8;" id="engineTag">HackOdisha 6.0 | Multi-API Agritech</div>
+</header>
+
+<div class="grid">
+  <!-- LEFT: FARMER ODIA VOICE & VISION PWA -->
+  <div class="panel">
+    <div class="title">
+      <span>📱 Farmer Odia Voice & Vision</span>
+      <span style="font-size:11px;color:#94a3b8;" id="ttsTag">Odia TTS</span>
+    </div>
+
+    <div>
+      <label>Odisha District / Agro-Climatic Block</label>
+      <select id="district">
+        <option value="Kendrapara">Kendrapara (Rajnagar - Coastal Saline)</option>
+        <option value="Puri">Puri (Pipili - Deltaic Waterlogged)</option>
+        <option value="Sambalpur">Sambalpur (Attabira - Western Table Land)</option>
+        <option value="Koraput">Koraput (Semiliguda - Acidic Laterite)</option>
+      </select>
+    </div>
+
+    <div class="presets">
+      <span class="chip" onclick="preset('Kendrapara','ବାତ୍ୟା ପରେ ଧାନ ପତ୍ରରେ ମାଟିଆ ଦାଗ ହେଉଛି, କଣ ସ୍ପ୍ରେ କରିବି?')">🌪️ Brown Spot</span>
+      <span class="chip" onclick="preset('Sambalpur','ଧାନ ପତ୍ରରେ ମହିସା ରୋଗ (Leaf Blast) ଲାଗିଛି, ଔଷଧ କୁହନ୍ତୁ')">🍂 Leaf Blast</span>
+      <span class="chip" onclick="preset('Puri','ବନ୍ୟା ପାଣି ପରେ ଧାନ ପତ୍ର ହଳଦିଆ ହୋଇ ପୋଡ଼ିଯାଉଛି')">🌊 Flood BLB</span>
+      <span class="chip" onclick="preset('Koraput','ଧାନ କଟା ପରେ ମୁଗ ଚାଷରେ ପତ୍ର ହଳଦିଆ ହେଉଛି')">🌱 Rice-Fallow Moong</span>
+    </div>
+
+    <div>
+      <label>Farmer Query (Odia / English — Multi-Turn Memory Active)</label>
+      <textarea id="query">ବାତ୍ୟା ପରେ ଧାନ ପତ୍ରରେ ମାଟିଆ ଦାଗ ହେଉଛି, କଣ ସ୍ପ୍ରେ କରିବି?</textarea>
+    </div>
+
+    <div>
+      <label>Upload Leaf Photo (Optional Vision Triage)</label>
+      <input type="file" id="leaf" accept="image/*" />
+    </div>
+
+    <div class="row">
+      <button class="btn-mic" onclick="speakOdia()">🎙️ Speak Odia</button>
+      <button class="btn-main" id="runBtn" onclick="diagnose()">⚡ Run Adaption Pipeline</button>
+    </div>
+
+    <div class="subcard">
+      <h4>🔊 Odia Advisory & Audio Reply</h4>
+      <div class="odia-box" id="odiaText">Click "Run Adaption Pipeline" to start...</div>
+      <audio id="odiaAudio" controls style="width:100%;margin-top:8px;"></audio>
+      <div id="enText" style="font-size:12.5px;color:#cbd5e1;margin-top:8px;line-height:1.45;"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: JUDGE LIVE MULTI-API TRACE + FPO ERP -->
+  <div class="panel">
+    <div class="title">
+      <span>🧠 Live Adaption & Multi-API Trace</span>
+      <span class="badge" id="statusBadge">Ready</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+      <div class="subcard"><h4>1. Live Open-Meteo Weather</h4><div id="weatherBox"></div></div>
+      <div class="subcard"><h4>2. Block Soil Health Card</h4><div id="soilBox"></div></div>
+      <div class="subcard"><h4>3. Agmarknet & Leaf Vision</h4><div id="mandiBox"></div></div>
+    </div>
+
+    <div class="toggle">
+      <button class="tbtn active" id="bAdapted" onclick="mode('adapted')">✅ Adaption AI JSON</button>
+      <button class="tbtn" id="bBase" onclick="mode('base')">⚠️ Unadapted LLM Flaws</button>
+      <button class="tbtn" id="bFpo" onclick="mode('fpo')">🚜 FPO Lot Aggregator</button>
+    </div>
+
+    <div id="adaptedView"><pre id="jsonOut">{}</pre></div>
+
+    <div id="baseView" style="display:none;">
+      <div class="danger-box">
+        <strong>Why Unadapted LLMs Fail Odisha Farmers:</strong>
+        <p id="baseOut" style="margin-top:6px;color:#fff;"></p>
+        <ul id="baseFlaws"></ul>
+      </div>
+    </div>
+
+    <div id="fpoView" style="display:none;">
+      <div class="subcard">
+        <h4>Log Harvest Lot for FPO Direct Buyer Bidding</h4>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="fName" placeholder="Farmer Name (e.g. Biju Das)" />
+          <input id="fCrop" placeholder="Crop (e.g. Paddy / Moong)" />
+          <input id="fQty" type="number" placeholder="Qtl" style="max-width:90px;" />
+          <button class="btn-main" style="flex:0;" onclick="addLot()">+ Add</button>
+        </div>
+        <table>
+          <thead><tr><th>Farmer</th><th>District</th><th>Crop</th><th>Qty (Qtl)</th><th>Mandi Rate</th><th>Status</th></tr></thead>
+          <tbody id="fpoTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="subcard">
+      <h4>4. Held-Out Odisha Evaluation Benchmark (Base vs. Adapted)</h4>
+      <div id="benchBox"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let lastResponseId = null;
+
+  function preset(d, q) {
+    document.getElementById("district").value = d;
+    document.getElementById("query").value = q;
+    diagnose();
+  }
+
+  function mode(m) {
+    document.getElementById("adaptedView").style.display = m === "adapted" ? "block" : "none";
+    document.getElementById("baseView").style.display = m === "base" ? "block" : "none";
+    document.getElementById("fpoView").style.display = m === "fpo" ? "block" : "none";
+    document.getElementById("bAdapted").className = m === "adapted" ? "tbtn active" : "tbtn";
+    document.getElementById("bBase").className = m === "base" ? "tbtn danger" : "tbtn";
+    document.getElementById("bFpo").className = m === "fpo" ? "tbtn active" : "tbtn";
+    if (m === "fpo") loadLots();
+  }
+
+  function speakOdia() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return alert("Use Chrome/Edge for live Odia voice input.");
+    const r = new SR();
+    r.lang = "or-IN";
+    r.onresult = e => {
+      document.getElementById("query").value = e.results[0][0].transcript;
+      diagnose();
+    };
+    r.start();
+  }
+
+  async function loadBench() {
+    const res = await fetch("/api/benchmark");
+    const data = await res.json();
+    document.getElementById("benchBox").innerHTML = data.scores.map(s =>
+      `<div style="display:flex;justify-content:space-between;font-size:12px;">
+        <span>${s.metric}</span>
+        <span>Base ${s.base}% → <strong style="color:#10b981;">Adapted ${s.adapted}%</strong></span>
+       </div>
+       <div class="bar-track"><div class="bar-fill" style="width:${s.adapted}%"></div></div>`
+    ).join("");
+  }
+
+  async function loadLots() {
+    const res = await fetch("/api/fpo/lots");
+    const data = await res.json();
+    document.getElementById("fpoTable").innerHTML = data.lots.map(l =>
+      `<tr>
+        <td>${l.farmer_name}</td><td>${l.district}</td><td>${l.crop}</td>
+        <td>${l.quantity_qtl}</td><td>₹${l.expected_price}</td>
+        <td style="color:#10b981;">${l.status}</td>
+      </tr>`
+    ).join("");
+  }
+
+  async function addLot() {
+    await fetch("/api/fpo/lots", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        farmer_name: document.getElementById("fName").value || "Odisha Farmer",
+        district: document.getElementById("district").value,
+        crop: document.getElementById("fCrop").value || "Paddy",
+        quantity_qtl: parseFloat(document.getElementById("fQty").value || 10)
+      })
+    });
+    loadLots();
+  }
+
+  async function diagnose() {
+    const btn = document.getElementById("runBtn");
+    btn.textContent = "⏳ Querying Adaption...";
+    const fd = new FormData();
+    fd.append("district", document.getElementById("district").value);
+    fd.append("query", document.getElementById("query").value);
+    if (lastResponseId) fd.append("previous_response_id", lastResponseId);
+    const f = document.getElementById("leaf").files[0];
+    if (f) fd.append("leaf_image", f);
+
+    const res = await fetch("/api/diagnose", { method: "POST", body: fd });
+    const d = await res.json();
+    btn.textContent = "⚡ Run Adaption Pipeline";
+
+    if (d.response_id) lastResponseId = d.response_id;
+    document.getElementById("engineTag").textContent = d.engine;
+    document.getElementById("ttsTag").textContent = d.tts_engine;
+    document.getElementById("statusBadge").textContent = d.weather.spray_window;
+
+    document.getElementById("odiaText").textContent = d.ai.odia_advice;
+    document.getElementById("enText").textContent = d.ai.english_advice;
+    if (d.odia_audio_b64) {
+      document.getElementById("odiaAudio").src = "data:audio/mp3;base64," + d.odia_audio_b64;
+    }
+
+    document.getElementById("weatherBox").innerHTML = `
+      <div class="kv"><span>Source</span><span>${d.weather.source}</span></div>
+      <div class="kv"><span>Temp / Hum</span><span>${d.weather.temp_c}°C / ${d.weather.humidity_pct}%</span></div>
+      <div class="kv"><span>Wind</span><span>${d.weather.wind_kmh} km/h</span></div>
+      <div class="kv"><span>Spray</span><span style="color:#10b981;">${d.weather.spray_window}</span></div>`;
+
+    document.getElementById("soilBox").innerHTML = `
+      <div class="kv"><span>Block</span><span>${d.block.block}</span></div>
+      <div class="kv"><span>Soil</span><span>${d.block.soil_type}</span></div>
+      <div class="kv"><span>pH</span><span>${d.block.ph}</span></div>
+      <div class="kv"><span>Deficit</span><span>${d.block.deficiencies}</span></div>`;
+
+    const vHtml = d.vision
+      ? `<div class="kv"><span>Vision</span><span>${d.vision.predicted_disease} (${d.vision.confidence}%)</span></div>`
+      : `<div class="kv"><span>Vision</span><span>Voice/Text Mode</span></div>`;
+    document.getElementById("mandiBox").innerHTML = `
+      ${vHtml}
+      <div class="kv"><span>Market</span><span>${d.mandi.market}</span></div>
+      <div class="kv"><span>Paddy</span><span>${d.mandi.paddy_rate}</span></div>
+      <div class="kv"><span>Moong</span><span>${d.mandi.moong_rate}</span></div>`;
+
+    document.getElementById("jsonOut").textContent = JSON.stringify(d.ai, null, 2);
+    document.getElementById("baseOut").textContent = d.base_llm_flaws.output;
+    document.getElementById("baseFlaws").innerHTML = d.base_llm_flaws.flaws.map(x => `<li>${x}</li>`).join("");
+  }
+
+  loadBench();
+  loadLots();
+</script>
+</body>
+</html>
