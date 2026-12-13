@@ -1,4 +1,4 @@
-# 🌾 KrishiAdapt Odisha Pro
+# 🌾 AmaChasi AI
 **Hyper-Local Odia Voice, Leaf Vision & FPO Market Intelligence — Powered by Adaption Labs**  
 *Built for HackOdisha 6.0*
 
